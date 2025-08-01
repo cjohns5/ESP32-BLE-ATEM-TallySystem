@@ -1,4 +1,4 @@
-# ESP32 BLE Based ATEM Tally System
+# ESP32 ATEM Tally System
 
 A professional-grade tally light system for Blackmagic Design ATEM switchers using ESP32 microcontrollers with BLE (Bluetooth Low Energy) communication.
 
@@ -29,27 +29,39 @@ This system consists of:
 - **ATEM Integration**: PyATEMMax protocol implementation
 - **Error Handling**: Robust error recovery and validation
 - **Performance Optimized**: 20x faster than requirements
-- **Memory Efficient**: Optimized for ESP32-WROOM-32
+- **Memory Efficient**: 50% smaller than C++ version (~12KB total)
 
 ## 📁 Project Structure
 
 ```
 ESP32-ATEM-Tally-System/
-├── main.py                          # MicroPython bridge server
-├── boot.py                          # MicroPython boot script
-├── ESP32_Tally_Light_BLE_v2.ino    # C++ tally light client
-├── requirements.txt                 # MicroPython dependencies
+├── server/                          # Bridge server package
+│   ├── main.py                      # Bridge server code
+│   ├── boot.py                      # Boot script
+│   ├── requirements.txt             # Dependencies
+│   └── README.md                    # Server installation guide
+├── client/                          # Tally client package
+│   ├── main.py                      # Tally client code
+│   └── README.md                    # Client installation guide
+├── deploy.sh                        # Automated deployment script
 ├── README.md                        # This file
 ├── LICENSE                          # MIT License
 ├── docs/                            # Documentation
 │   ├── api-reference.md             # API documentation
-│   ├── configuration-guide.md       # Configuration instructions
-│   ├── deployment-guide.md          # Deployment instructions
-│   └── production-readiness-certification.md  # Production validation
+│   ├── configuration-guide.md       # BLE service configuration instructions
+│   ├── deployment-guide.md          # Step-by-step deployment instructions
+│   ├── production-readiness-certification.md  # Production validation results
+│   ├── integration-check-report.md  # MicroPython-C++ compatibility validation
+│   ├── camera-combinations-guide.md # Complete 4-camera setup analysis
+│   ├── python-client-guide.md       # MicroPython tally client documentation
+│   ├── micropython-only-validation-report.md  # Comprehensive validation results
+│   ├── tally-client-deployment-guide.md # Step-by-step client deployment
+│   └── separate-esp32-installation-guide.md # Complete installation guide for separate ESP32s
 └── examples/                        # Configuration examples
-    ├── basic_setup.py               # Basic single camera setup
-    ├── advanced_config.py           # Advanced multi-camera setup
-    └── README.md                    # Examples documentation
+    ├── README.md                    # Examples documentation
+    ├── basic_setup.py               # Basic configuration
+    ├── advanced_config.py           # Advanced configuration
+    └── tally_client_config.py       # Client configuration examples
 ```
 
 ## 🚀 Quick Start
@@ -57,7 +69,7 @@ ESP32-ATEM-Tally-System/
 ### **Prerequisites**
 - ESP32-WROOM-32 development boards
 - MicroPython firmware for ESP32
-- Arduino IDE (for C++ client)
+- Thonny IDE or ampy (for deployment)
 - Python 3.7+ (for deployment tools)
 
 ### **1. Deploy MicroPython Bridge**
@@ -85,10 +97,20 @@ ampy --port /dev/ttyUSB0 put main.py
 ampy --port /dev/ttyUSB0 put boot.py
 ```
 
-### **2. Deploy C++ Tally Lights**
-1. Open `ESP32_Tally_Light_BLE_v2.ino` in Arduino IDE
-2. Configure camera ID and LED pins
-3. Upload to ESP32 tally light boards
+### **2. Deploy Tally Lights**
+```bash
+# Using deployment script (recommended)
+./deploy.sh client /dev/ttyUSB1 1  # Camera 1
+./deploy.sh client /dev/ttyUSB2 2  # Camera 2
+./deploy.sh client /dev/ttyUSB3 3  # Camera 3
+./deploy.sh client /dev/ttyUSB4 4  # Camera 4
+
+# Or deploy all at once
+./deploy.sh all /dev/ttyUSB0 /dev/ttyUSB1,/dev/ttyUSB2,/dev/ttyUSB3,/dev/ttyUSB4
+
+# Or manually
+ampy --port /dev/ttyUSB1 put client/main.py
+```
 
 ### **3. Configure Network**
 1. Connect ESP32 bridge to PC via USB
@@ -112,16 +134,17 @@ STANDBY_AS_PREVIEW = True        # Enable standby preview mode
 DEBUG_MODE = True                # Enable debug output
 ```
 
-### **Tally Light Configuration (C++)**
-```cpp
-#define CAMERA_ID 1              # Camera ID (1-4)
-#define DEVICE_NAME "Tally_CAM_1" # Device name
-#define BRIDGE_NAME "ATEM_Bridge" # Bridge device name
+### **Tally Light Configuration (MicroPython)**
+```python
+# Camera ID (1-4)
+CAMERA_ID = 1
+DEVICE_NAME = "Tally_CAM_1"  # Device name
+BRIDGE_NAME = "ATEM_Bridge"  # Bridge device name
 
-// LED pins
-#define RED_LED_PIN 25
-#define GREEN_LED_PIN 26
-#define BLUE_LED_PIN 27
+# LED pins
+RED_LED_PIN = 25
+GREEN_LED_PIN = 26
+BLUE_LED_PIN = 27
 ```
 
 ## 🎨 LED Status Indicators
@@ -146,6 +169,10 @@ DEBUG_MODE = True                # Enable debug output
 - **[Production Certification](docs/production-readiness-certification.md)**: Production validation results
 - **[Integration Check Report](docs/integration-check-report.md)**: MicroPython-C++ compatibility validation
 - **[Camera Combinations Guide](docs/camera-combinations-guide.md)**: Complete 4-camera setup analysis
+- **[Python Client Guide](docs/python-client-guide.md)**: MicroPython tally client documentation
+- **[MicroPython-Only Validation](docs/micropython-only-validation-report.md)**: Comprehensive validation results
+- **[Tally Client Deployment](docs/tally-client-deployment-guide.md)**: Step-by-step client deployment
+- **[Separate ESP32 Installation](docs/separate-esp32-installation-guide.md)**: Complete installation guide for separate ESP32s
 - **[Examples](examples/)**: Configuration examples and tutorials
 
 ## 🔧 Troubleshooting

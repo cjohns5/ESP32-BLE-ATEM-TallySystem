@@ -4,9 +4,12 @@ This directory contains example configurations and use cases for the ESP32 ATEM 
 
 ## Examples Included
 
-### Configuration Files
+### Server Configuration Files
 - **[basic_setup.py](basic_setup.py)**: Basic single camera setup with minimal configuration
 - **[advanced_config.py](advanced_config.py)**: Multi-camera production setup with standby preview
+
+### Client Configuration Files
+- **[tally_client_config.py](tally_client_config.py)**: Tally client configuration examples for different cameras
 
 ### Configuration Types
 
@@ -49,10 +52,15 @@ STANDBY_AS_PREVIEW = True             # Enable standby preview mode
 DEBUG_MODE = True                     # Enable debug output
 ```
 
-### Step 3: Deploy
+### Step 3: Deploy Server
 1. **Upload main.py** to ESP32 bridge
-2. **Configure tally lights** with matching settings
-3. **Test connectivity** and functionality
+2. **Test bridge connectivity** and ATEM connection
+
+### Step 4: Deploy Tally Clients
+1. **Upload tally_client.py** to each ESP32 tally light
+2. **Configure camera ID** for each tally light
+3. **Rename to main.py** for auto-start
+4. **Test BLE connectivity** and LED functionality
 
 ## Configuration Quick Reference
 
@@ -73,16 +81,16 @@ MAX_TALLY_DEVICES = 4                 # Maximum BLE clients
 STANDBY_AS_PREVIEW = True             # Enable standby preview mode
 ```
 
-### C++ Client Settings (Must Match)
-```cpp
-// BLE Configuration
-#define BRIDGE_NAME "ATEM_Bridge"        // Must match BLE_DEVICE_NAME
-#define BLE_SERVICE_UUID "12345678-1234-5678-9abc-123456789abc"
-#define BLE_CHARACTERISTIC_UUID "87654321-4321-8765-cba9-987654321cba"
+### MicroPython Client Settings (Must Match)
+```python
+# BLE Configuration
+BRIDGE_NAME = "ATEM_Bridge"              # Must match BLE_DEVICE_NAME
+BLE_SERVICE_UUID = b"12345678-1234-5678-9abc-123456789abc"
+BLE_CHARACTERISTIC_UUID = b"87654321-4321-8765-cba9-987654321cba"
 
-// Camera Configuration
-#define CAMERA_ID 1                      // Unique camera ID (1-4)
-#define DEVICE_NAME "Tally_CAM_1"        // Unique device name
+# Camera Configuration
+CAMERA_ID = 1                            # Unique camera ID (1-4)
+DEVICE_NAME = "Tally_CAM_1"              # Unique device name
 ```
 
 ### Camera Assignment Matrix
