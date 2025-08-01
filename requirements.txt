@@ -1,0 +1,25 @@
+# MicroPython Requirements for ESP32 ATEM Tally Bridge
+# Install these libraries on your ESP32
+
+# Core MicroPython (built-in)
+# - bluetooth
+# - socket
+# - network
+# - time
+# - machine
+
+# Optional: PyATEMMax (if available for MicroPython)
+# Note: PyATEMMax is primarily for standard Python
+# This implementation uses simplified ATEM protocol
+
+# Required files to upload to ESP32:
+# - ESP32_ATEM_Bridge_MicroPython.py (main.py)
+# - boot.py (optional, for network setup)
+
+# Installation:
+# 1. Install MicroPython on ESP32
+# 2. Upload ESP32_ATEM_Bridge_MicroPython.py as main.py
+# 3. Reset ESP32 to run the bridge
+
+# Compatible with existing C++ tally light clients
+# Uses same BLE UUIDs and protocol 
