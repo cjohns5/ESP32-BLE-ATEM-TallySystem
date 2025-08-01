@@ -1,4 +1,4 @@
-# ESP32 ATEM Tally System
+# ESP32 BLE Based ATEM Tally System
 
 A professional-grade tally light system for Blackmagic Design ATEM switchers using ESP32 microcontrollers with BLE (Bluetooth Low Energy) communication.
 
